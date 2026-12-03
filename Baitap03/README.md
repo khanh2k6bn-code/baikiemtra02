@@ -1,46 +1,8 @@
-# BÀI 3: HỆ THỐNG MDI QUẢN LÝ SIÊU THỊ & ĐỒNG BỘ DỮ LIỆU BẤT ĐỒNG BỘ (C# WINFORMS)
+# Bai03
+##  <img width="721" height="431" alt="Ảnh chụp màn hình 2026-12-03 200047" src="https://github.com/user-attachments/assets/aa1102a7-cab8-454a-8c78-9f30545a1604" />
 
-Dự án Windows Forms (.NET 8.0) xây dựng theo kiến trúc phân lớp chuẩn **DTO – DAL – BLL – GUI** trong một Project duy nhất (`QLSieuThi`), đáp ứng trọn vẹn toàn bộ yêu cầu của **Bài 3**.
 
-## Cấu trúc thư mục dự án
+##  <img width="690" height="428" alt="Ảnh chụp màn hình 2026-12-03 200112" src="https://github.com/user-attachments/assets/653a6099-7e18-467d-a087-5a335b5d9700" />
 
-```text
-QLSieuThi/
-├── QLSieuThi.sln
-├── QLSieuThi/
-│   ├── QLSieuThi.csproj
-│   ├── App.config
-│   ├── Program.cs
-│   ├── BLL/
-│   │   ├── BaoCaoBLL.cs
-│   │   └── SanPhamBLL.cs
-│   ├── DAL/
-│   │   ├── BaoCaoDAL.cs
-│   │   └── SanPhamDAL.cs
-│   ├── Data/
-│   │   └── sample_products.csv
-│   ├── DTO/
-│   │   ├── BaoCaoDoanhThuDTO.cs
-│   │   ├── DonHangRealtimeDTO.cs
-│   │   └── SanPhamDTO.cs
-│   └── GUI/
-│       ├── UiTheme.cs
-│       ├── frmMain.cs
-│       ├── frmProductCatalog.cs
-│       └── frmAsyncReport.cs
-├── .gitattributes
-├── .gitignore
-└── README.md
-```
 
-## Cách mở và chạy trên Visual Studio
-
-1. Giải nén tệp `QLSieuThi_Bai3_WinForms_MDI.zip`.
-2. Nhấp đúp mở tệp **`QLSieuThi.sln`** bằng Visual Studio 2022 / 2026 (có workload *.NET desktop development*).
-3. Nhấn **F5** để chạy ngay ứng dụng.
-
-## Các kịch bản kỹ thuật đã triển khai
-
-* **Scenario A – Kiến trúc điều hướng MDI (`frmMain`):** `IsMdiContainer = true`, `MenuStrip` (Hệ thống, Danh mục, Báo cáo, Cửa sổ: Cascade / Tile Horizontal / Tile Vertical), `StatusStrip` dùng chung có `ProgressBar`. Mở Form con kiểm tra tồn tại: đã mở thì `Activate()`, chưa mở thì tạo mới và gán `MdiParent = this`.
-* **Scenario B – Bất đồng bộ `async/await` (`frmAsyncReport`):** Nút **Tải Báo Cáo Doanh Thu (4 giây)** dùng `async/await` + `Task.Run`, cập nhật `ProgressBar` trên Form Cha theo tiến độ (%) mà không làm đơ UI Thread.
-* **Scenario C – Safe Cross-Thread (`frmAsyncReport`):** Tiến trình chạy ngầm mỗi 2 giây quét đơn hàng mới & tỷ giá USD, sử dụng `InvokeRequired` + `this.Invoke()` để cập nhật `Label`, `DataGridView` và `StatusStrip` an toàn tuyệt đối.
+##  <img width="689" height="420" alt="Ảnh chụp màn hình 2026-12-03 200254" src="https://github.com/user-attachments/assets/1557c5c2-95d9-4e6d-b830-d126c8e85488" />
